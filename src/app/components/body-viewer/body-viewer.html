@@ -1,0 +1,33 @@
+<div class="body-viewer-container">
+  <canvas #canvas class="three-canvas"></canvas>
+  
+  <!-- Object Info Panel -->
+  <div class="object-info" *ngIf="selectedObject">
+    <h3>Objet sélectionné</h3>
+    <p><strong>Système:</strong> {{ selectedObject.userData?.system || 'Non défini' }}</p>
+    <p><strong>Partie:</strong> {{ selectedObject.userData?.part || 'Non définie' }}</p>
+    <button (click)="selectedObject = null" class="close-btn">×</button>
+  </div>
+
+  <!-- Annotation Panel -->
+  <div class="annotation-panel" *ngIf="selectedAnnotation">
+    <div class="annotation-content">
+      <h3>{{ selectedAnnotation.title }}</h3>
+      <p class="annotation-system">{{ selectedAnnotation.systemType }}</p>
+      <p class="annotation-description">{{ selectedAnnotation.description }}</p>
+      <button (click)="closeAnnotation()" class="close-btn">×</button>
+    </div>
+  </div>
+
+  <!-- Instructions -->
+  <div class="instructions">
+    <p><strong>Instructions:</strong></p>
+    <ul>
+      <li>Clic gauche + glisser: Rotation</li>
+      <li>Molette: Zoom</li>
+      <li>Clic sur un objet: Informations</li>
+      <li>Clic sur un point jaune: Annotation</li>
+    </ul>
+  </div>
+</div>
+

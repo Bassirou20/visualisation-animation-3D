@@ -1,0 +1,44 @@
+<div class="annotation-panel" [class.collapsed]="isCollapsed">
+  <div class="panel-header">
+    <h3>Annotations</h3>
+    <span class="annotation-count">{{ annotations.length }}</span>
+    <button class="toggle-btn" (click)="togglePanel()">
+      {{ isCollapsed ? '▲' : '▼' }}
+    </button>
+  </div>
+  
+  <div class="panel-content" *ngIf="!isCollapsed">
+    <div class="annotations-list">
+      <div 
+        class="annotation-item" 
+        *ngFor="let annotation of annotations"
+        (click)="selectAnnotation(annotation)"
+      >
+        <div class="annotation-header">
+          <div 
+            class="system-indicator" 
+            [style.background-color]="getSystemColor(annotation.systemType)"
+          ></div>
+          <h4 class="annotation-title">{{ annotation.title }}</h4>
+        </div>
+        
+        <p class="annotation-system">{{ annotation.systemType }}</p>
+        <p class="annotation-description">{{ annotation.description }}</p>
+        
+        <div class="annotation-actions">
+          <button class="view-btn" (click)="selectAnnotation(annotation)">
+            Voir dans la vue 3D
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="panel-footer">
+      <p class="help-text">
+        Cliquez sur une annotation pour la localiser dans la vue 3D, 
+        ou cliquez directement sur les points jaunes dans la scène.
+      </p>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,69 @@
+<div class="controls-panel" [class.collapsed]="isCollapsed">
+  <div class="panel-header">
+    <h3>Contrôles</h3>
+    <button class="toggle-btn" (click)="togglePanel()">
+      {{ isCollapsed ? '▶' : '◀' }}
+    </button>
+  </div>
+  
+  <div class="panel-content" *ngIf="!isCollapsed">
+    <!-- Global Controls -->
+    <div class="control-section">
+      <h4>Actions globales</h4>
+      <div class="button-group">
+        <button (click)="showAllSystems()" class="action-btn show-all">
+          Tout afficher
+        </button>
+        <button (click)="hideAllSystems()" class="action-btn hide-all">
+          Tout masquer
+        </button>
+        <button (click)="resetView()" class="action-btn reset">
+          Réinitialiser vue
+        </button>
+      </div>
+    </div>
+
+    <!-- System Controls -->
+    <div class="control-section">
+      <h4>Systèmes corporels</h4>
+      <div class="systems-list">
+        <div class="system-control" *ngFor="let system of bodySystems">
+          <div class="system-header">
+            <label class="system-checkbox">
+              <input 
+                type="checkbox" 
+                [checked]="system.visible"
+                (change)="toggleSystemVisibility(system.name)"
+              >
+              <span class="checkmark" [style.background-color]="system.color"></span>
+              <span class="system-name">{{ system.name }}</span>
+            </label>
+          </div>
+          
+          <div class="opacity-control" *ngIf="system.visible">
+            <label class="opacity-label">Opacité:</label>
+            <input 
+              type="range" 
+              min="0.1" 
+              max="1" 
+              step="0.1" 
+              value="1"
+              class="opacity-slider"
+              (input)="onOpacityChange(system.name, $event)"
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Information -->
+    <div class="control-section">
+      <h4>Informations</h4>
+      <div class="info-text">
+        <p>Utilisez les contrôles ci-dessus pour personnaliser l'affichage des différents systèmes du corps humain.</p>
+        <p>Cliquez sur les éléments 3D pour obtenir plus d'informations.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
